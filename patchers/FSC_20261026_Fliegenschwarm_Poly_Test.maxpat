@@ -9,7 +9,7 @@
             "modernui": 1
         },
         "classnamespace": "box",
-        "rect": [ 222.0, 95.0, 1422.0, 942.0 ],
+        "rect": [ 57.0, 97.0, 1422.0, 942.0 ],
         "openinpresentation": 1,
         "boxes": [
             {
@@ -26,13 +26,12 @@
             {
                 "box": {
                     "id": "obj-33",
-                    "linecount": 2,
                     "maxclass": "message",
                     "numinlets": 2,
                     "numoutlets": 1,
                     "outlettype": [ "" ],
-                    "patching_rect": [ 296.0, 1215.0, 128.0, 35.0 ],
-                    "text": "/fly 50 0.403466 0.495992"
+                    "patching_rect": [ 296.0, 1215.0, 147.0, 22.0 ],
+                    "text": "/fly 50 0.416402 0.449342"
                 }
             },
             {
@@ -2010,7 +2009,7 @@
                     "numoutlets": 1,
                     "outlettype": [ "" ],
                     "patching_rect": [ 881.8274262666703, 391.66665732860565, 164.7058892250061, 22.0 ],
-                    "text": "1 0.50573 0.434183"
+                    "text": "1 0.534761 0.549313"
                 }
             },
             {
