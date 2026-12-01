@@ -17,6 +17,7 @@ var TURN_FULL_DEG=30.0;
 var TURN_MIN_SPEED=0.05; // m/s: suppress unstable angle estimates near standstill
 var ACCEL_ON=3.0;       // |m/s^2|
 var ACCEL_FULL=7.0;     // |m/s^2|
+var SC_SPEED_TAU=0.1;   // seconds, synthesis speed output only
 
 var species=-1,flight=-1,measured=0,scalePerM=0,sourceMs=0;
 var prevMetaMs=-1;
@@ -24,12 +25,13 @@ var havePos=false,haveVel=false;
 var prevX=0,prevY=0,prevWallMs=0;
 var prevVx=0,prevVy=0,prevSpeed=0,prevDt=0;
 var rebasePending=false;
+var smoothedSpeed=0;
 
 function clamp01(v){return Math.max(0,Math.min(1,v));}
 function ramp(v,a,b){if(v<=a)return 0;if(v>=b)return 1;return (v-a)/(b-a);}
 function resetstate(){havePos=false;haveVel=false;rebasePending=false;prevX=prevY=prevWallMs=0;prevVx=prevVy=prevSpeed=prevDt=0;}
 function rebase(){rebasePending=true;}
-function zeros(){outlet(4,0);outlet(3,0);outlet(2,0);outlet(1,0);outlet(0,0);}
+function zeros(){smoothedSpeed=0;outlet(4,0);outlet(3,0);outlet(2,0);outlet(1,0);outlet(0,0);}
 
 function setmeta(a){
  if(a.length<5)return;
@@ -86,7 +88,13 @@ function processxy(a){
  // Either mechanism can trigger; simultaneous turn+acceleration becomes stronger.
  var maneuver=1.0-(1.0-turnIntensity)*(1.0-accelIntensity);
  maneuver=clamp01(maneuver);
- outlet(4,speed);
+ var synthesisSpeed=speed;
+ if(species===2){
+  var alpha=1-Math.exp(-dt/SC_SPEED_TAU);
+  smoothedSpeed+=alpha*(speed-smoothedSpeed);
+  synthesisSpeed=smoothedSpeed;
+ }
+ outlet(4,synthesisSpeed);
  outlet(3,accelIntensity);
  outlet(2,accel);
  outlet(1,turnIntensity);
